@@ -29,20 +29,21 @@ class Book extends Product{
     {
         //return a random publisher from set publisher 
         $index = array_rand($this->publishers);
-        return $this->publishers[$index];
+        echo "Chosen Publisher: ".$this->publishers[$index]."<br>";
     }
 
     public function showAllPublisher()
     {
-        return $this->publishers;
+        echo "All Publishers: ".implode(", ",$this->publishers)."<br>";
     }
 
 }
 
 $book1=new Book("wael",1500,"image","the new book","charles dikens","red","magdy");
 $book1->setPublisher(["publisher1","publisher2","publisher3","publisher4"]);
-echo "Chosen Publisher: ".$book1->choosePublisher()."<br>";
-$allPublishers=$book1->showAllPublisher();
-echo "All Publishers: ".implode(", ",$allPublishers)."<br>";
+$book1->choosePublisher();
+
+$book1->showAllPublisher();
+
 
 
