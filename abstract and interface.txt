@@ -1,0 +1,152 @@
+ Abstract Class (الكلاس المجرد)
+
+التعريف:
+
+كلاس يحتوي على دوال مجردة (abstract methods) بدون تنفيذ، ويمكن أن يحتوي أيضًا على دوال عادية (concrete methods) وخصائص (properties).
+
+الخصائص:
+
+يمكن أن يحتوي على دوال كاملة ودوال مجردة معًا.
+
+لا يمكن إنشاء Instance منه مباشرة.
+
+يمكن أن يحتوي على مُنشئات (constructors) وحقول (fields).
+
+يمكن أن يرث منه كلاس آخر ويكمل تنفيذ الدوال المجردة.
+
+مثال 
+
+abstract class Animal {
+    public $name;
+
+    abstract public function makeSound(); // مجردة
+
+    public function sleep() {            // تنفيذ جاهز
+        echo "$this->name is sleeping";
+    }
+}
+
+class Dog extends Animal {
+    public function makeSound() {
+        echo "Woof!";
+    }
+}
+
+$dog = new Dog();
+$dog->makeSound(); // Woof!
+$dog->sleep();     // Dog is sleeping
+
+
+Interface (الواجهة)
+
+تعريف الـ Interface
+
+الـ Interface في البرمجة هو عقد أو اتفاقية:
+
+يحدد مجموعة من الدوال (methods) التي يجب على أي كلاس ينفذ (implements) هذا الـ Interface تنفيذها.
+
+لا يحتوي على تنفيذ الدوال (مع استثناء بعض اللغات الحديثة التي تسمح بدوال default).
+
+لا يمكن إنشاء كائن مباشر من الواجهة نفسها.
+
+الفكرة:
+الـ Interface يقول للكلاسات: "إذا أردت أن تُعتبر من نوع هذا الـ Interface، يجب أن تنفذ هذه الدوال جميعها".
+
+2. خصائص الـ Interface
+
+جميع الدوال فيه مجردة (abstract).
+
+لا يحتوي على متغيرات عادية، لكن يمكن أن يحتوي على ثوابت (constants).
+
+يمكن لكلاس أن ينفذ أكثر من واجهة (Multiple Inheritance).
+
+لا يمكن إنشاء كائن من الـ Interface مباشرة
+
+مثال 
+
+interface Drivable {
+    public function start();
+    public function stop();
+}
+
+
+class Car implements Drivable {
+    public function start() {
+        echo "Car started";
+    }
+    public function stop() {
+        echo "Car stopped";
+    }
+}
+
+
+$myCar = new Car();
+$myCar->start(); // Car started
+$myCar->stop();  // Car stopped
+
+الـ Drivable واجهة تحتوي على دالتين: start و stop.
+
+أي كلاس يريد أن يكون “Drivable” يجب أن ينفذ هاتين الدالتين.
+
+في النهاية نقدر نستخدم أي كائن من نوع Drivable بنفس الطريقة، وهذا ينفذ Polymorphism.
+
+4. أهمية الـ Interface
+
+يضمن توحيد طريقة التعامل مع أنواع مختلفة من الكائنات.
+
+يسمح بـ تعدد الوراثة بشكل آمن، لأن الكلاس يمكنه تنفيذ أكثر من واجهة.
+
+يسهل توسيع الكود أو تغييره دون كسر الكود الموجود
+
+
+Polymorphism (تعدد الأشكال)
+Polymorphism هو القدرة على استخدام واجهة موحدة للتعامل مع كائنات مختلفة.
+
+كيف يتحقق من Abstract و Interface:
+
+إذا كان لديك Abstract Class أو Interface، يمكن تعريف متغير من نوع الكلاس أو الواجهة واستخدام أي كائن يطبق هذا العقد.
+
+يتيح هذا الكتابة بطريقة مرنة وقابلة للتوسع.
+
+مثال abstract class Shape {
+    abstract public function draw();
+}
+
+class Circle extends Shape {
+    public function draw() {
+        echo "Drawing Circle";
+    }
+}
+
+class Rectangle extends Shape {
+    public function draw() {
+        echo "Drawing Rectangle";
+    }
+}
+
+// Polymorphism
+function renderShape(Shape $shape) {
+    $shape->draw();
+}
+
+$circle = new Circle();
+$rectangle = new Rectangle();
+
+renderShape($circle);    // Drawing Circle
+renderShape($rectangle); // Drawing Rectangle
+
+Abstract Class: تستخدم عندما تريد مشاركة بعض التنفيذ بين الكائنات.
+
+Interface: تستخدم لتحديد مجموعة من القواعد التي يجب على أي كائن اتباعها، خاصة عند الحاجة إلى تعدد الوراثة.
+
+Polymorphism: يسمح باستخدام Abstract Classes و Interfaces لتحقيق كود مرن، قابل للتوسع، وسهل الصيانة.
+
+
+
+
+
+
+
+
+
+
